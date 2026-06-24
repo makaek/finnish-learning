@@ -9,8 +9,8 @@
  * or phrase; the Russian field is its translation. Inline comments cite the backing content.
  *
  * Band mapping mirrors curriculum.ts (the single source of truth): A1.1 → levels 1–3,
- * A1.2 → 4–6, A1.3 → 7–9, A2 → 10–12. If the band boundaries move there, only BAND_NAMES
- * labels need re-checking here.
+ * A1.2 → 4–7, A1.3 → 8–11, A2.1 → 12–16, A2.2 → 17–20. If the band boundaries move there,
+ * only BAND_NAMES labels need re-checking here.
  *
  * PURE data + a lookup helper; no UI/DB imports.
  */
@@ -50,15 +50,17 @@ export const LEVEL_TITLES: Readonly<Record<number, LevelTitle>> = {
   17: { fi: "Keho, terveys ja konditionaali", ru: "Тело, здоровье и условное наклонение" },
   18: { fi: "Vuodenajat ja menneisyys", ru: "Времена года и прошлое" },
   19: { fi: "Koti, muutto ja terveelliset tavat", ru: "Дом, переезд и здоровый образ жизни" },
+  20: { fi: "Viestintä ja teknologia", ru: "Связь и технологии" },
 };
 
 /**
  * Russian display name for each CEFR band, sanity-checked against the band's actual content:
  *  - A1.1 (L1–3): greetings, family — the foundations.
- *  - A1.2 (L4–6): food/café, weather/time, daily routine — everyday situations.
- *  - A1.3 (L7–9): travel, nature, town, feelings — living in the city / wider world.
- *  - A2.1 (L10–12): home interior, errands & shopping, health — confident everyday life.
- *  - A2.2 (L13–15): personal history, moving, cooking/doctor depth — towards independence.
+ *  - A1.2 (L4–7): food/café, weather/time, daily routine — everyday situations.
+ *  - A1.3 (L8–11): travel, nature, town, feelings — living in the city / wider world.
+ *  - A2.1 (L12–16): home interior, errands & shopping, health — confident everyday life.
+ *  - A2.2 (L17–20): conditional, seasons/past, moving & healthy habits, communication & technology
+ *    — towards independence.
  */
 export const BAND_NAMES: Readonly<Record<Cefr, string>> = {
   "A1.1": "Основы",

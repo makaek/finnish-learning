@@ -22,15 +22,15 @@ export const CEFR_ORDER: readonly Cefr[] = ["A1.1", "A1.2", "A1.3", "A2.1", "A2.
 
 /**
  * Inclusive top level of each band, assigned by the finnish-linguist from content difficulty
- * (post-rebalance, 19 levels): A1.1 → levels 1–3, A1.2 → 4–7, A1.3 → 8–11, A2.1 → 12–16,
- * A2.2 → 17–19. A level above the last boundary takes the final band.
+ * (post-rebalance, 20 levels): A1.1 → levels 1–3, A1.2 → 4–7, A1.3 → 8–11, A2.1 → 12–16,
+ * A2.2 → 17–20. A level above the last boundary takes the final band.
  */
 const BAND_MAX_LEVEL: { band: Cefr; maxLevel: number }[] = [
   { band: "A1.1", maxLevel: 3 },
   { band: "A1.2", maxLevel: 7 },
   { band: "A1.3", maxLevel: 11 },
   { band: "A2.1", maxLevel: 16 },
-  { band: "A2.2", maxLevel: 19 },
+  { band: "A2.2", maxLevel: 20 },
 ];
 
 /** The CEFR band a curriculum level belongs to. */

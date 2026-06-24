@@ -562,7 +562,31 @@
     {"id":"v134","fi":"vanheta","ru":"стареть / стариться","pos":"verb","level":19,"verb_type":6,
       "present":{"minä":"vanhenen","sinä":"vanhenet","hän":"vanhenee","me":"vanhenemme","te":"vanhenette","he":"vanhenevat"},
       "past_1sg":"vanhenin","past_3sg":"vanheni","conneg":"vanhene",
-      "notes":"Type 6 (-eta/-etä), stem vanhene-: vanhenen. Образует основу на -ne-. 'Vanhenen joka vuosi' = Я старею каждый год. Как paeta -> pakenen, kylmetä -> kylmenen.","needs_review":false,"theme":"basics"}
+      "notes":"Type 6 (-eta/-etä), stem vanhene-: vanhenen. Образует основу на -ne-. 'Vanhenen joka vuosi' = Я старею каждый год. Как paeta -> pakenen, kylmetä -> kylmenen.","needs_review":false,"theme":"basics"},
+    {"id":"v135","fi":"lähettää","ru":"отправлять / посылать","pos":"verb","level":20,"verb_type":1,
+      "present":{"minä":"lähetän","sinä":"lähetät","hän":"lähettää","me":"lähetämme","te":"lähetätte","he":"lähettävät"},
+      "past_1sg":"lähetin","past_3sg":"lähetti","conneg":"lähetä",
+      "notes":"Gradation tt->t: läheTTää but läheTän. 'Lähetän viestin äidille' = Я отправляю сообщение маме (получатель в аллативе).","needs_review":false,"theme":"communication"},
+    {"id":"v136","fi":"ladata","ru":"скачивать / загружать / заряжать","pos":"verb","level":20,"verb_type":4,
+      "present":{"minä":"lataan","sinä":"lataat","hän":"lataa","me":"lataamme","te":"lataatte","he":"lataavat"},
+      "past_1sg":"latasin","past_3sg":"latasi","conneg":"lataa",
+      "notes":"Type 4 (-ata): lada+an -> lataan. 'Lataan sovelluksen' = Я скачиваю приложение; 'Lataan puhelimen' = Я заряжаю телефон.","needs_review":false,"theme":"communication"},
+    {"id":"v140","fi":"asentaa","ru":"устанавливать / устанавливать (программу)","pos":"verb","level":20,"verb_type":1,
+      "present":{"minä":"asennan","sinä":"asennat","hän":"asentaa","me":"asennamme","te":"asennatte","he":"asentavat"},
+      "past_1sg":"asensin","past_3sg":"asensi","conneg":"asenna",
+      "notes":"Gradation nt->nn: aseNTaa но aseNNan. 'Asennan sovelluksen' = Я устанавливаю приложение.","needs_review":false,"theme":"communication"},
+    {"id":"v141","fi":"tallentaa","ru":"сохранять","pos":"verb","level":20,"verb_type":1,
+      "present":{"minä":"tallennan","sinä":"tallennat","hän":"tallentaa","me":"tallennamme","te":"tallennatte","he":"tallentavat"},
+      "past_1sg":"tallensin","past_3sg":"tallensi","conneg":"tallenna",
+      "notes":"Gradation nt->nn: talleNTaa но talleNNan. 'Tallennan tiedoston' = Я сохраняю файл.","needs_review":false,"theme":"communication"},
+    {"id":"v142","fi":"avautua","ru":"открываться","pos":"verb","level":20,"verb_type":1,
+      "present":{"minä":"avaudun","sinä":"avaudut","hän":"avautuu","me":"avaudumme","te":"avaudutte","he":"avautuvat"},
+      "past_1sg":"avauduin","past_3sg":"avautui","conneg":"avaudu",
+      "notes":"Возвратно-непереходный от avata: gradation t->d перед -u-: avauTuu но avauDun. 'Sivu ei avaudu' = Страница не открывается.","needs_review":false,"theme":"communication"},
+    {"id":"v143","fi":"painaa","ru":"нажимать / давить","pos":"verb","level":20,"verb_type":1,
+      "present":{"minä":"painan","sinä":"painat","hän":"painaa","me":"painamme","te":"painatte","he":"painavat"},
+      "past_1sg":"painoin","past_3sg":"painoi","conneg":"paina",
+      "notes":"No gradation. Объект-нажатие в партитиве: 'Paina painiketta' = Нажми кнопку. Также «весить»: 'Se painaa paljon'.","needs_review":false,"theme":"communication"}
   ],
 
   "nouns": [
@@ -931,7 +955,29 @@
     {"id":"n336","fi":"ruokavalio","ru":"рацион / диета","pos":"noun","level":19,"gen_sg":"ruokavalion","part_sg":"ruokavaliota","iness_sg":"ruokavaliossa","illat_sg":"ruokavalioon","notes":"ruoka + valio. No gradation. 'terveellinen ruokavalio' = здоровый рацион.","needs_review":false,"theme":"sports"},
     {"id":"n337","fi":"uiminen","ru":"плавание","pos":"noun","level":19,"gen_sg":"uimisen","part_sg":"uimista","iness_sg":"uimisessa","illat_sg":"uimiseen","notes":"-minen отглагольное сущ. (от uida), основа uimise-: gen uimisen, part uimista. 4-й инфинитив: 'Uiminen on terveellistä' = Плавание полезно.","needs_review":false,"theme":"sports"},
     {"id":"n338","fi":"kokkaaminen","ru":"готовка / кулинария","pos":"noun","level":19,"gen_sg":"kokkaamisen","part_sg":"kokkaamista","iness_sg":"kokkaamisessa","illat_sg":"kokkaamiseen","notes":"-minen отглагольное сущ. (от kokata), основа kokkaamise-: gen kokkaamisen, part kokkaamista. 'Pidän kokkaamisesta' = Мне нравится готовить (элатив после pitää).","needs_review":false,"theme":"food"},
-    {"id":"n339","fi":"juokseminen","ru":"бег","pos":"noun","level":19,"gen_sg":"juoksemisen","part_sg":"juoksemista","iness_sg":"juoksemisessa","illat_sg":"juoksemiseen","notes":"-minen отглагольное сущ. (от juosta), основа juoksemise-: gen juoksemisen, part juoksemista. 'Juokseminen on rankkaa' = Бег тяжёлый.","needs_review":false,"theme":"sports"}
+    {"id":"n339","fi":"juokseminen","ru":"бег","pos":"noun","level":19,"gen_sg":"juoksemisen","part_sg":"juoksemista","iness_sg":"juoksemisessa","illat_sg":"juoksemiseen","notes":"-minen отглагольное сущ. (от juosta), основа juoksemise-: gen juoksemisen, part juoksemista. 'Juokseminen on rankkaa' = Бег тяжёлый.","needs_review":false,"theme":"sports"},
+    {"id":"n340","fi":"viesti","ru":"сообщение","pos":"noun","level":20,"gen_sg":"viestin","part_sg":"viestiä","iness_sg":"viestissä","illat_sg":"viestiin","notes":"No gradation. 'Lähetän viestin' = Я отправляю сообщение (объект-целиком в генитиве). Plural viestit = сообщения.","needs_review":false,"theme":"communication"},
+    {"id":"n341","fi":"sähköposti","ru":"электронная почта / письмо","pos":"noun","level":20,"gen_sg":"sähköpostin","part_sg":"sähköpostia","iness_sg":"sähköpostissa","illat_sg":"sähköpostiin","notes":"sähkö + posti. No gradation. 'Sain sähköpostin' = Я получил письмо. Разг. meili.","needs_review":false,"theme":"communication"},
+    {"id":"n342","fi":"internet","ru":"интернет","pos":"noun","level":20,"gen_sg":"internetin","part_sg":"internetiä","iness_sg":"internetissä","illat_sg":"internetiin","notes":"No gradation. 'internetissä' = в интернете. Разговорный синоним netti (gen netin).","needs_review":false,"theme":"communication"},
+    {"id":"n343","fi":"netti","ru":"интернет (разг.)","pos":"noun","level":20,"gen_sg":"netin","part_sg":"nettiä","iness_sg":"netissä","illat_sg":"nettiin","notes":"Gradation tt->t: neTTi but neTin. Разговорный синоним internet. 'netissä' = в сети, 'nettiin' = в интернет.","needs_review":false,"theme":"communication"},
+    {"id":"n344","fi":"sovellus","ru":"приложение","pos":"noun","level":20,"gen_sg":"sovelluksen","part_sg":"sovellusta","iness_sg":"sovelluksessa","illat_sg":"sovellukseen","notes":"-us noun, основа sovellukse-: gen sovelluksen, part sovellusta. Разг. äppi. 'Lataan sovelluksen' = Я скачиваю приложение.","needs_review":false,"theme":"communication"},
+    {"id":"n345","fi":"näyttö","ru":"экран","pos":"noun","level":20,"gen_sg":"näytön","part_sg":"näyttöä","iness_sg":"näytössä","illat_sg":"näyttöön","notes":"Gradation tt->t: näyTTö but näyTön. 'näytöllä' = на экране (адессив). Также 'показ'.","needs_review":false,"theme":"communication"},
+    {"id":"n346","fi":"salasana","ru":"пароль","pos":"noun","level":20,"gen_sg":"salasanan","part_sg":"salasanaa","iness_sg":"salasanassa","illat_sg":"salasanaan","notes":"sala + sana. No gradation. 'Unohdin salasanan' = Я забыл пароль.","needs_review":false,"theme":"communication"},
+    {"id":"n347","fi":"verkko","ru":"сеть","pos":"noun","level":20,"gen_sg":"verkon","part_sg":"verkkoa","iness_sg":"verkossa","illat_sg":"verkkoon","notes":"Gradation kk->k: verKKo but verKon. 'verkossa' = в сети / онлайн. langaton verkko = беспроводная сеть.","needs_review":false,"theme":"communication"},
+    {"id":"n348","fi":"yhteys","ru":"соединение / связь","pos":"noun","level":20,"gen_sg":"yhteyden","part_sg":"yhteyttä","iness_sg":"yhteydessä","illat_sg":"yhteyteen","notes":"-ys noun, основа yhteyte-/yhteyde-: gen yhteyden, part yhteyttä. 'Ei ole yhteyttä' = Нет связи.","needs_review":false,"theme":"communication"},
+    {"id":"n349","fi":"numero","ru":"номер","pos":"noun","level":20,"gen_sg":"numeron","part_sg":"numeroa","iness_sg":"numerossa","illat_sg":"numeroon","notes":"No gradation. 'puhelinnumero' = номер телефона. 'Mikä on numerosi?' = Какой у тебя номер?","needs_review":false,"theme":"communication"},
+    {"id":"n351","fi":"video","ru":"видео","pos":"noun","level":20,"gen_sg":"videon","part_sg":"videota","iness_sg":"videossa","illat_sg":"videoon","notes":"No gradation. Part videota (как vowel-final -o). 'Katson videon' = Я смотрю видео.","needs_review":false,"theme":"communication"},
+    {"id":"n352","fi":"laturi","ru":"зарядка / зарядное устройство","pos":"noun","level":20,"gen_sg":"laturin","part_sg":"laturia","iness_sg":"laturissa","illat_sg":"laturiin","notes":"No gradation. От ladata. 'Missä laturi on?' = Где зарядка?","needs_review":false,"theme":"communication"},
+    {"id":"n353","fi":"akku","ru":"аккумулятор / батарея","pos":"noun","level":20,"gen_sg":"akun","part_sg":"akkua","iness_sg":"akussa","illat_sg":"akkuun","notes":"Gradation kk->k: aKKu but aKun. 'Akku on tyhjä' = Батарея разряжена (пустая).","needs_review":false,"theme":"communication"},
+    {"id":"n354","fi":"tiedosto","ru":"файл","pos":"noun","level":20,"gen_sg":"tiedoston","part_sg":"tiedostoa","iness_sg":"tiedostossa","illat_sg":"tiedostoon","notes":"tieto + -sto. No gradation. 'Avaan tiedoston' = Я открываю файл.","needs_review":false,"theme":"communication"},
+    {"id":"n355","fi":"käyttäjä","ru":"пользователь","pos":"noun","level":20,"gen_sg":"käyttäjän","part_sg":"käyttäjää","iness_sg":"käyttäjässä","illat_sg":"käyttäjään","notes":"No gradation (vowel-final stem). От käyttää. 'käyttäjätunnus' = имя пользователя (логин).","needs_review":false,"theme":"communication"},
+    {"id":"n356","fi":"puhelu","ru":"телефонный звонок / разговор","pos":"noun","level":20,"gen_sg":"puhelun","part_sg":"puhelua","iness_sg":"puhelussa","illat_sg":"puheluun","notes":"От puhua. No gradation. 'Sain puhelun' = Мне позвонили (я получил звонок). Сравни puhelin = аппарат.","needs_review":false,"theme":"communication"},
+    {"id":"n357","fi":"linkki","ru":"ссылка","pos":"noun","level":20,"gen_sg":"linkin","part_sg":"linkkiä","iness_sg":"linkissä","illat_sg":"linkkiin","notes":"Gradation kk->k: liNKKi но liNKin. 'Klikkaa linkkiä' = Нажми на ссылку.","needs_review":false,"theme":"communication"},
+    {"id":"n358","fi":"sivu","ru":"страница / сайт","pos":"noun","level":20,"gen_sg":"sivun","part_sg":"sivua","iness_sg":"sivulla","illat_sg":"sivulle","notes":"No gradation. ВЕБ-страница берёт АДЕССИВ: 'sivulla' = на странице/сайте, 'sivulle' = на сайт. nettisivu = веб-сайт.","needs_review":false,"theme":"communication"},
+    {"id":"n359","fi":"painike","ru":"кнопка","pos":"noun","level":20,"gen_sg":"painikkeen","part_sg":"painiketta","iness_sg":"painikkeessa","illat_sg":"painikkeeseen","notes":"-e noun, gradation kk->k в основе: painiKE но painiKKeen (gen). 'Paina painiketta' = Нажми кнопку.","needs_review":false,"theme":"communication"},
+    {"id":"n360","fi":"tunnus","ru":"логин / учётная запись","pos":"noun","level":20,"gen_sg":"tunnuksen","part_sg":"tunnusta","iness_sg":"tunnuksessa","illat_sg":"tunnukseen","notes":"-us noun, основа tunnukse-: gen tunnuksen, part tunnusta. käyttäjätunnus = имя пользователя. 'Kirjoita tunnus' = Введи логин.","needs_review":false,"theme":"communication"},
+    {"id":"n361","fi":"ruutu","ru":"экран (мобильного)","pos":"noun","level":20,"gen_sg":"ruudun","part_sg":"ruutua","iness_sg":"ruudussa","illat_sg":"ruutuun","notes":"Gradation t->d: ruuTu но ruuDun (gen). 'ruudulla' = на экране (адессив). Синоним näyttö.","needs_review":false,"theme":"communication"},
+    {"id":"n362","fi":"ohjelma","ru":"программа","pos":"noun","level":20,"gen_sg":"ohjelman","part_sg":"ohjelmaa","iness_sg":"ohjelmassa","illat_sg":"ohjelmaan","notes":"No gradation. ПО или ТВ-передача: 'Asensin ohjelman' = Я установил программу; 'Katson ohjelmaa' = Я смотрю передачу.","needs_review":false,"theme":"communication"}
   ],
 
   "adjectives": [
@@ -1025,7 +1071,9 @@
     {"id":"a79","fi":"terveellinen","ru":"полезный (для здоровья)","pos":"adj","level":17,"gen_sg":"terveellisen","part_sg":"terveellistä","notes":"-nen adj, основа terveellise-: gen terveellisen, part terveellistä. 'Ruoka on terveellistä' = Еда полезная (вещество -> партитив). От terveys.","needs_review":false,"theme":"health"},
 
     {"id":"a80","fi":"rikki","ru":"сломанный (сломан)","pos":"adj","level":19,"part_sg":"rikki","notes":"Indeclinable predicative adverb (как auki/kiinni): 'Hissi on rikki' = Лифт сломан. 'mennä rikki' = сломаться.","needs_review":false,"theme":"chores"},
-    {"id":"a81","fi":"kostea","ru":"влажный / сырой","pos":"adj","level":19,"gen_sg":"kostean","part_sg":"kosteaa","notes":"No gradation. 'kostea seinä' = сырая стена; 'Asunto on kostea' = Квартира сырая.","needs_review":false,"theme":"chores"}
+    {"id":"a81","fi":"kostea","ru":"влажный / сырой","pos":"adj","level":19,"gen_sg":"kostean","part_sg":"kosteaa","notes":"No gradation. 'kostea seinä' = сырая стена; 'Asunto on kostea' = Квартира сырая.","needs_review":false,"theme":"chores"},
+    {"id":"a82","fi":"langaton","ru":"беспроводной","pos":"adj","level":20,"gen_sg":"langattoman","part_sg":"langatonta","notes":"-ton прилаг. (lacking wire), основа langattoma-: gen langattoman, part langatonta. Gradation tt в основе. 'langaton verkko' = беспроводная сеть (Wi-Fi).","needs_review":false,"theme":"communication"},
+    {"id":"a85","fi":"sähköinen","ru":"электронный / цифровой","pos":"adj","level":20,"gen_sg":"sähköisen","part_sg":"sähköistä","notes":"-inen прилаг., основа sähköise-: gen sähköisen, part sähköistä. 'sähköinen allekirjoitus' = электронная подпись.","needs_review":false,"theme":"communication"}
   ],
 
   "function_words": [
@@ -1152,7 +1200,10 @@
     {"id":"f106","fi":"siksi","ru":"поэтому","pos":"conj","level":18,"notes":"Союз следствия: 'Olin väsynyt, siksi nukuin' = Я устал, поэтому спал. Отвечает на miksi. Синоним siis (значит).","needs_review":false,"theme":"grammar"},
     {"id":"f107","fi":"kuitenkin","ru":"однако / всё же","pos":"adv","level":18,"notes":"Наречие-связка: 'Olin väsynyt. Menin kuitenkin töihin' = Я устал. Всё же пошёл на работу. Свободный порядок.","needs_review":false,"theme":"grammar"},
     {"id":"f108","fi":"lisäksi","ru":"кроме того / вдобавок","pos":"adv","level":18,"notes":"Наречие-связка: 'Pidän teestä. Lisäksi juon kahvia' = Я люблю чай. Кроме того, пью кофе.","needs_review":false,"theme":"grammar"},
-    {"id":"f109","fi":"vaan","ru":"а (после отрицания)","pos":"conj","level":18,"notes":"Союз 'а' ПОСЛЕ отрицания (в отличие от mutta): 'En juo kahvia vaan teetä' = Я пью не кофе, а чай. После утверждения — mutta.","needs_review":false,"theme":"grammar"}
+    {"id":"f109","fi":"vaan","ru":"а (после отрицания)","pos":"conj","level":18,"notes":"Союз 'а' ПОСЛЕ отрицания (в отличие от mutta): 'En juo kahvia vaan teetä' = Я пью не кофе, а чай. После утверждения — mutta.","needs_review":false,"theme":"grammar"},
+    {"id":"f110","fi":"online","ru":"онлайн / в сети","pos":"adv","level":20,"notes":"Заимствование-наречие: 'olla online' = быть в сети. Финский эквивалент verkossa / linjoilla. Indeclinable.","needs_review":false,"theme":"communication"},
+    {"id":"f111","fi":"heti","ru":"сразу / немедленно","pos":"adv","level":20,"notes":"Наречие времени: 'Vastaan heti' = Я отвечаю сразу. Часто с глаголом действия.","needs_review":false,"theme":"communication"},
+    {"id":"f112","fi":"taas","ru":"снова / опять","pos":"adv","level":20,"notes":"Наречие повтора: 'Netti kaatui taas' = Интернет снова упал. Синоним uudelleen / jälleen.","needs_review":false,"theme":"communication"}
   ],
 
   "example_sentences": [

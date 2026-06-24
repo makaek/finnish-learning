@@ -8631,6 +8631,456 @@
       ],
       "teaches": "teens (yksitoista) + partitive singular",
       "needs_review": false
+    },
+    {
+      "id": "s571",
+      "ru": "Я отправляю сообщение.",
+      "uses": ["p1", "v135", "n340"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Lähetän viestin.",
+      "accepted": ["Lähetän viestin.", "Minä lähetän viestin."],
+      "wrong": [
+        { "match": "lähetän viesti", "ru": "Объект-целиком (одно завершённое действие) — генитив: viestin, не номинатив viesti." },
+        { "match": "lähettän viestin", "ru": "1 л. ед. ч. — слабая ступень tt->t: lähetän, не lähettän." }
+      ],
+      "teaches": "total object genitive (viestin) + gradation tt->t (lähetän)",
+      "needs_review": false
+    },
+    {
+      "id": "s572",
+      "ru": "Я отправляю тебе фотографию.",
+      "uses": ["p1", "p2", "v135", "n160"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Lähetän sinulle kuvan.",
+      "accepted": ["Lähetän sinulle kuvan.", "Minä lähetän sinulle kuvan."],
+      "wrong": [
+        { "match": "lähetän sinua kuvan", "ru": "Получатель — аллатив (куда/кому): sinulle, не партитив sinua." },
+        { "match": "lähetän sinulle kuva", "ru": "Объект-целиком — генитив: kuvan, не kuva." }
+      ],
+      "teaches": "allative recipient (sinulle) + total object (kuvan)",
+      "needs_review": false
+    },
+    {
+      "id": "s573",
+      "ru": "Интернет не работает.",
+      "uses": ["n342", "n343", "f6", "v122"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Internet ei toimi.",
+      "accepted": ["Internet ei toimi.", "Netti ei toimi."],
+      "wrong": [
+        { "match": "internet ei toimii", "ru": "После ei — коннегатив без личного окончания: toimi, не toimii." },
+        { "match": "internet en toimi", "ru": "Подлежащее 3 л. ед. ч. — отрицание ei, не en (en это «я не»)." }
+      ],
+      "teaches": "negation ei + connegative (toimi)",
+      "needs_review": false
+    },
+    {
+      "id": "s574",
+      "ru": "Я скачиваю приложение.",
+      "uses": ["p1", "v136", "n344"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Lataan sovelluksen.",
+      "accepted": ["Lataan sovelluksen.", "Minä lataan sovelluksen."],
+      "wrong": [
+        { "match": "lataan sovellus", "ru": "Объект-целиком — генитив: sovelluksen, не номинатив sovellus." },
+        { "match": "ladaan sovelluksen", "ru": "Тип 4 (-ata): основа lata-, 1 л. lataan, не ladaan." }
+      ],
+      "teaches": "type-4 verb (lataan) + total object (sovelluksen)",
+      "needs_review": false
+    },
+    {
+      "id": "s575",
+      "ru": "Я забыл пароль.",
+      "uses": ["p1", "v78", "n346"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Unohdin salasanan.",
+      "accepted": ["Unohdin salasanan.", "Minä unohdin salasanan."],
+      "wrong": [
+        { "match": "unohdin salasana", "ru": "Объект-целиком — генитив: salasanan, не salasana." },
+        { "match": "unohtin salasanan", "ru": "Имперфект: основа unohta- + gradation t->d перед -i-: unohdin, не unohtin." }
+      ],
+      "teaches": "past tense gradation t->d (unohdin) + total object",
+      "needs_review": false
+    },
+    {
+      "id": "s576",
+      "ru": "Батарея разряжена.",
+      "uses": ["n353", "v1", "a56"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Akku on tyhjä.",
+      "accepted": ["Akku on tyhjä."],
+      "wrong": [
+        { "match": "akku on tyhjää", "ru": "Считаемый предмет в ед. ч. — предикатив в номинативе: tyhjä, не партитив tyhjää." },
+        { "match": "akku ovat tyhjä", "ru": "Подлежащее в ед. ч. — глагол on, не ovat." }
+      ],
+      "teaches": "predicative adjective in nominative (Akku on tyhjä)",
+      "needs_review": false
+    },
+    {
+      "id": "s577",
+      "ru": "Интернет медленный.",
+      "uses": ["n342", "v1", "a50"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Internet on hidas.",
+      "accepted": ["Internet on hidas.", "Netti on hidas."],
+      "wrong": [
+        { "match": "internet on hitaa", "ru": "Предикатив в номинативе — основная форма hidas, не основа hitaa-." },
+        { "match": "internet on hidasta", "ru": "Считаемый предмет — предикатив в номинативе: hidas, не партитив hidasta." }
+      ],
+      "teaches": "predicative adjective in nominative (hidas) vs stem (hitaa-)",
+      "needs_review": false
+    },
+    {
+      "id": "s578",
+      "ru": "Мне нужна зарядка.",
+      "uses": ["p1", "v56", "n352"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Tarvitsen laturin.",
+      "accepted": ["Tarvitsen laturin.", "Minä tarvitsen laturin."],
+      "wrong": [
+        { "match": "tarvitsen laturia", "ru": "tarvita берёт объект-целиком в генитиве: laturin, не партитив laturia." },
+        { "match": "tarvin laturin", "ru": "Тип 5 (-ita): основа tarvitse-, 1 л. tarvitsen, не tarvin." }
+      ],
+      "teaches": "type-5 verb (tarvitsen) + total object (laturin)",
+      "needs_review": false
+    },
+    {
+      "id": "s579",
+      "ru": "Я звоню маме.",
+      "uses": ["p1", "v45", "n17"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Soitan äidille.",
+      "accepted": ["Soitan äidille.", "Minä soitan äidille."],
+      "wrong": [
+        { "match": "soitan äitiä", "ru": "soittaa (звонить) берёт получателя в аллативе: äidille, не партитив äitiä." },
+        { "match": "soitan äidissä", "ru": "Получатель звонка — аллатив äidille (кому), не инессив äidissä (в ком)." }
+      ],
+      "teaches": "soittaa + allative recipient (äidille)",
+      "needs_review": false
+    },
+    {
+      "id": "s580",
+      "ru": "Можно мне твой номер?",
+      "uses": ["v20", "p2", "n349"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Saanko numerosi?",
+      "accepted": ["Saanko numerosi?", "Saanko sinun numerosi?"],
+      "wrong": [
+        { "match": "saanko numeron", "ru": "«Твой номер» — притяжательный суффикс: numerosi, не просто numeron." },
+        { "match": "saan numerosi", "ru": "Вопрос «можно ли мне» — вопросительная частица -ko: Saanko, не Saan." }
+      ],
+      "teaches": "possessive suffix -si (numerosi) + question -ko",
+      "needs_review": false
+    },
+    {
+      "id": "s581",
+      "ru": "Я открываю файл.",
+      "uses": ["p1", "v51", "n354"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Avaan tiedoston.",
+      "accepted": ["Avaan tiedoston.", "Minä avaan tiedoston."],
+      "wrong": [
+        { "match": "avaan tiedosto", "ru": "Объект-целиком — генитив: tiedoston, не tiedosto." },
+        { "match": "avan tiedoston", "ru": "Тип 4 (-ata): основа ava-, 1 л. avaan (две a), не avan." }
+      ],
+      "teaches": "type-4 verb (avaan) + total object (tiedoston)",
+      "needs_review": false
+    },
+    {
+      "id": "s582",
+      "ru": "Я закрываю компьютер.",
+      "uses": ["p1", "v52", "n156"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Suljen tietokoneen.",
+      "accepted": ["Suljen tietokoneen.", "Minä suljen tietokoneen."],
+      "wrong": [
+        { "match": "sulken tietokoneen", "ru": "Тип 3 (sulkea): перед -e- gradation lk->lj — suljen, не sulken." },
+        { "match": "suljen tietokone", "ru": "Объект-целиком — генитив: tietokoneen, не tietokone." }
+      ],
+      "teaches": "type-3 gradation lk->lj (suljen) + total object",
+      "needs_review": false
+    },
+    {
+      "id": "s583",
+      "ru": "Страница не открывается.",
+      "uses": ["n358", "f6", "v142"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Sivu ei avaudu.",
+      "accepted": ["Sivu ei avaudu."],
+      "wrong": [
+        { "match": "sivu ei avaa", "ru": "Нужен возвратный глагол «открываться» avautua (коннегатив avaudu), а не переходный avata." },
+        { "match": "sivu ei avaudut", "ru": "После ei — коннегатив без личного окончания: avaudu, не avaudut." }
+      ],
+      "teaches": "reflexive verb avautua + connegative (ei avaudu)",
+      "needs_review": false
+    },
+    {
+      "id": "s584",
+      "ru": "Я отвечаю сразу.",
+      "uses": ["p1", "v44", "f111"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Vastaan heti.",
+      "accepted": ["Vastaan heti.", "Minä vastaan heti."],
+      "wrong": [
+        { "match": "vastan heti", "ru": "Тип 4 (vastata): основа vastaa-, 1 л. vastaan (две a), не vastan." },
+        { "match": "vastaan hetki", "ru": "«Сразу» — наречие heti; hetki это «момент» (существительное)." }
+      ],
+      "teaches": "type-4 verb (vastaan) + adverb heti",
+      "needs_review": false
+    },
+    {
+      "id": "s585",
+      "ru": "Какой у тебя номер телефона?",
+      "uses": ["p7", "v1", "p2", "n349", "n50"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Mikä on puhelinnumerosi?",
+      "accepted": ["Mikä on puhelinnumerosi?", "Mikä on sinun puhelinnumerosi?"],
+      "wrong": [
+        { "match": "kuka on puhelinnumerosi", "ru": "О предмете спрашивают mikä (что/какой), а не kuka (кто)." },
+        { "match": "mikä on puhelinnumero", "ru": "«У тебя» — притяжательный суффикс: puhelinnumerosi, не просто puhelinnumero." }
+      ],
+      "teaches": "mikä question + possessive suffix (puhelinnumerosi)",
+      "needs_review": false
+    },
+    {
+      "id": "s586",
+      "ru": "Я устанавливаю программу.",
+      "uses": ["p1", "v140", "n362"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Asennan ohjelman.",
+      "accepted": ["Asennan ohjelman.", "Minä asennan ohjelman."],
+      "wrong": [
+        { "match": "asennan ohjelma", "ru": "Объект-целиком — генитив: ohjelman, не ohjelma." },
+        { "match": "asentan ohjelman", "ru": "1 л. ед. ч. — слабая ступень nt->nn: asennan, не asentan." }
+      ],
+      "teaches": "gradation nt->nn (asennan) + total object",
+      "needs_review": false
+    },
+    {
+      "id": "s587",
+      "ru": "Я сохраняю файл.",
+      "uses": ["p1", "v141", "n354"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Tallennan tiedoston.",
+      "accepted": ["Tallennan tiedoston.", "Minä tallennan tiedoston."],
+      "wrong": [
+        { "match": "tallentan tiedoston", "ru": "1 л. ед. ч. — слабая ступень nt->nn: tallennan, не tallentan." },
+        { "match": "tallennan tiedosto", "ru": "Объект-целиком — генитив: tiedoston, не tiedosto." }
+      ],
+      "teaches": "gradation nt->nn (tallennan) + total object",
+      "needs_review": false
+    },
+    {
+      "id": "s588",
+      "ru": "У меня нет связи.",
+      "uses": ["p1", "v1", "f6", "n348"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Minulla ei ole yhteyttä.",
+      "accepted": ["Minulla ei ole yhteyttä."],
+      "wrong": [
+        { "match": "minulla ei ole yhteys", "ru": "После отрицания объект-существование в партитиве: yhteyttä, не yhteys." },
+        { "match": "minulla en ole yhteyttä", "ru": "В конструкции «у меня нет» отрицание ei (безличное с on/ole), не en." }
+      ],
+      "teaches": "negative existential + partitive (ei ole yhteyttä)",
+      "needs_review": false
+    },
+    {
+      "id": "s589",
+      "ru": "Я использую новое приложение.",
+      "uses": ["p1", "v105", "a4", "n344"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Käytän uutta sovellusta.",
+      "accepted": ["Käytän uutta sovellusta.", "Minä käytän uutta sovellusta."],
+      "wrong": [
+        { "match": "käytän uuden sovelluksen", "ru": "käyttää берёт партитивный объект, прилагательное согласуется: uutta sovellusta." },
+        { "match": "käytän uutta sovellus", "ru": "После käyttää объект в партитиве: sovellusta, не номинатив sovellus." }
+      ],
+      "teaches": "käyttää + partitive object with adjective agreement (uutta sovellusta)",
+      "needs_review": false
+    },
+    {
+      "id": "s590",
+      "ru": "Интернет снова не работает.",
+      "uses": ["n342", "n343", "f6", "v122", "f112"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Internet ei toimi taas.",
+      "accepted": ["Internet ei toimi taas.", "Internet ei taas toimi.", "Netti ei toimi taas.", "Netti ei taas toimi."],
+      "wrong": [
+        { "match": "internet ei toimii taas", "ru": "После ei — коннегатив toimi, не toimii." },
+        { "match": "internet taas ei toimii", "ru": "После ei всегда коннегатив toimi, не toimii (порядок слов не меняет правила)." }
+      ],
+      "teaches": "negation + connegative + adverb taas (word-order variants)",
+      "needs_review": false
+    },
+    {
+      "id": "s591",
+      "ru": "Нажми кнопку.",
+      "uses": ["v143", "n359"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Paina painiketta.",
+      "accepted": ["Paina painiketta."],
+      "wrong": [
+        { "match": "paina painike", "ru": "Глагол painaa берёт объект в партитиве (надавливание): painiketta, не painike." },
+        { "match": "painan painiketta", "ru": "Повелительное «нажми» — paina, а painan это «я нажимаю»." }
+      ],
+      "teaches": "imperative (paina) + partitive object (painiketta)",
+      "needs_review": false
+    },
+    {
+      "id": "s592",
+      "ru": "Я смотрю видео в интернете.",
+      "uses": ["p1", "v25", "n351", "n342", "n343"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Katson videon internetissä.",
+      "accepted": ["Katson videon internetissä.", "Minä katson videon internetissä.", "Katson videon netissä."],
+      "wrong": [
+        { "match": "katson videon internetiin", "ru": "«В интернете» (где?) — инессив internetissä, а не иллатив internetiin (куда?)." },
+        { "match": "katson video internetissä", "ru": "Просмотр целиком — объект в генитиве: videon, не video." }
+      ],
+      "teaches": "inessive location (internetissä) vs illative + total object",
+      "needs_review": false
+    },
+    {
+      "id": "s593",
+      "ru": "Я написал тебе электронное письмо.",
+      "uses": ["p1", "v27", "p2", "n341"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Kirjoitin sinulle sähköpostin.",
+      "accepted": ["Kirjoitin sinulle sähköpostin.", "Minä kirjoitin sinulle sähköpostin."],
+      "wrong": [
+        { "match": "kirjoitin sinua sähköpostin", "ru": "Получатель — аллатив sinulle (кому), не партитив sinua." },
+        { "match": "kirjoitin sinulle sähköposti", "ru": "Объект-целиком — генитив: sähköpostin, не sähköposti." }
+      ],
+      "teaches": "past tense + allative recipient + total object",
+      "needs_review": false
+    },
+    {
+      "id": "s594",
+      "ru": "Беспроводная сеть быстрая.",
+      "uses": ["a82", "n347", "v1", "a19"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Langaton verkko on nopea.",
+      "accepted": ["Langaton verkko on nopea."],
+      "wrong": [
+        { "match": "langaton verkko on nopeaa", "ru": "Считаемый предмет — предикатив в номинативе: nopea, не партитив nopeaa." },
+        { "match": "langatonta verkko on nopea", "ru": "Определение согласуется с подлежащим в номинативе: langaton verkko, не langatonta verkko." }
+      ],
+      "teaches": "adjective agreement (langaton verkko) + predicative adjective in nominative (nopea)",
+      "needs_review": false
+    },
+    {
+      "id": "s595",
+      "ru": "Я не помню пароль.",
+      "uses": ["p1", "f6", "v36", "n346"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "En muista salasanaa.",
+      "accepted": ["En muista salasanaa.", "Minä en muista salasanaa."],
+      "wrong": [
+        { "match": "en muista salasanan", "ru": "После отрицания объект в партитиве: salasanaa, не генитив salasanan." },
+        { "match": "ei muista salasanaa", "ru": "Подлежащее «я» — отрицание en, не ei." }
+      ],
+      "teaches": "negation + partitive object (en muista salasanaa)",
+      "needs_review": false
+    },
+    {
+      "id": "s596",
+      "ru": "Экран сломан.",
+      "uses": ["n345", "v1", "a80"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Näyttö on rikki.",
+      "accepted": ["Näyttö on rikki."],
+      "wrong": [
+        { "match": "näyttö on rikkiä", "ru": "rikki — неизменяемое предикативное слово: on rikki, не rikkiä." },
+        { "match": "näyttö ovat rikki", "ru": "Подлежащее в ед. ч. — глагол on, не ovat." }
+      ],
+      "teaches": "indeclinable predicative rikki (Näyttö on rikki)",
+      "needs_review": false
+    },
+    {
+      "id": "s597",
+      "ru": "Я заряжаю телефон.",
+      "uses": ["p1", "v136", "n50"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Lataan puhelimen.",
+      "accepted": ["Lataan puhelimen.", "Minä lataan puhelimen."],
+      "wrong": [
+        { "match": "lataan puhelin", "ru": "Объект-целиком — генитив: puhelimen (основа puhelime-), не puhelin." },
+        { "match": "lataan puhelinta", "ru": "Завершённое действие (зарядить) — объект в генитиве puhelimen, не партитив puhelinta." }
+      ],
+      "teaches": "ladata 'charge' + total object (puhelimen)",
+      "needs_review": false
+    },
+    {
+      "id": "s598",
+      "ru": "Ты можешь отправить ссылку?",
+      "uses": ["v18", "p2", "v135", "n357"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Voitko lähettää linkin?",
+      "accepted": ["Voitko lähettää linkin?", "Voitko sinä lähettää linkin?"],
+      "wrong": [
+        { "match": "voitko lähettää linkki", "ru": "Объект-целиком — генитив: linkin (gradation kk->k), не linkki." },
+        { "match": "voit lähettää linkin", "ru": "Вопрос «можешь ли» — частица -ko: Voitko, не Voit." }
+      ],
+      "teaches": "question -ko (Voitko) + infinitive + total object (linkin)",
+      "needs_review": false
+    },
+    {
+      "id": "s599",
+      "ru": "Я нахожусь в сети.",
+      "uses": ["p1", "v1", "n347"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Olen verkossa.",
+      "accepted": ["Olen verkossa.", "Minä olen verkossa."],
+      "wrong": [
+        { "match": "olen verkkoon", "ru": "«В сети» (где?) — инессив verkossa, а не иллатив verkkoon (куда?)." },
+        { "match": "olen verkossä", "ru": "Гармония гласных: основа verkko содержит задние гласные -> verkossa, не verkossä." }
+      ],
+      "teaches": "inessive location (verkossa) + vowel harmony",
+      "needs_review": false
+    },
+    {
+      "id": "s600",
+      "ru": "Я открываю сайт.",
+      "uses": ["p1", "v51", "n358"],
+      "level": 20,
+      "theme": "communication",
+      "canonical": "Avaan sivun.",
+      "accepted": ["Avaan sivun.", "Minä avaan sivun."],
+      "wrong": [
+        { "match": "avaan sivu", "ru": "Объект-целиком — генитив: sivun, не sivu." },
+        { "match": "avaan sivulle", "ru": "Объект открытия — генитив sivun (что открываю), а не аллатив sivulle (куда)." }
+      ],
+      "teaches": "total object genitive (sivun)",
+      "needs_review": false
     }
   ]
 }

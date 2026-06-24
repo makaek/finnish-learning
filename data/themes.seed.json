@@ -13,6 +13,7 @@
     { "id": "furniture", "ru": "Мебель и комната", "order": 70 },
     { "id": "school", "ru": "Школа и учёба", "order": 80 },
     { "id": "work", "ru": "Работа и профессии", "order": 90 },
+    { "id": "communication", "ru": "Связь и технологии", "order": 95 },
     { "id": "numbers", "ru": "Числительные", "order": 100 },
     { "id": "time", "ru": "Время и часы", "order": 110 },
     { "id": "calendar", "ru": "Дни и календарь", "order": 120 },

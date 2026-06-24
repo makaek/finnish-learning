@@ -10,3 +10,4 @@
 - [Numbers, time & possessives](reference_numbers_time_possessives.md) — A1-completion drop facts: compound numbers (one word, partitive sg after), puoli=half-TO trap, possessive suffixes, nationalities/languages, ablative origin
 - [Grammar mode & verb types](reference_grammar_mode_verbtypes.md) — grammar.seed.json schema + markup ({}/[]/*), topic.level + item.set, verb-type 1-6 rules, herätä fix, learner-error distractors
 - [Grammar A1 plan](reference_grammar_a1_plan.md) — full A1 topic→level map (Modules A/B/C/D) — ALL DONE, 20 topics/545 items; per-pass dictionary edits (adj case fields, tori/katu)
+- [Dictionary duplicate lemmas](reference_dictionary_duplicate_lemmas.md) — grep each new lemma before adding (many tech/everyday words exist earlier); seed is split into POS sections, not one flat array

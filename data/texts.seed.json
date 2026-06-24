@@ -4298,6 +4298,180 @@
           "needs_review": false
         }
       ]
+    },
+    {
+      "id": "t98",
+      "title": "Puhelin ei toimi",
+      "titleRu": "Телефон не работает",
+      "level": 20,
+      "theme": "communication",
+      "type": "text",
+      "lines": [
+        { "fi": "Tänä aamuna puhelimeni ei toiminut.", "ru": "Сегодня утром мой телефон не работал.", "glosses": { "tänä": "этим", "aamuna": "утром", "puhelimeni": "мой телефон", "ei": "не", "toiminut": "работал" } },
+        { "fi": "Näyttö oli musta, ja akku oli tyhjä.", "ru": "Экран был чёрный, и батарея была разряжена.", "glosses": { "näyttö": "экран", "oli": "был", "musta": "чёрный", "ja": "и", "akku": "аккумулятор", "tyhjä": "пустой / разряжен" } },
+        { "fi": "Onneksi löysin laturin laukusta.", "ru": "К счастью, я нашёл зарядку в сумке.", "glosses": { "onneksi": "к счастью", "löysin": "я нашёл", "laturin": "зарядку", "laukusta": "из сумки" } },
+        { "fi": "Latasin puhelimen ja lähetin viestin pomolle.", "ru": "Я зарядил телефон и отправил сообщение начальнику.", "glosses": { "latasin": "я зарядил", "puhelimen": "телефон", "ja": "и", "lähetin": "я отправил", "viestin": "сообщение", "pomolle": "начальнику" } },
+        { "fi": "Nyt kaikki toimii taas hyvin.", "ru": "Теперь всё снова работает хорошо.", "glosses": { "nyt": "теперь", "kaikki": "всё", "toimii": "работает", "taas": "снова", "hyvin": "хорошо" } }
+      ],
+      "questions": [
+        {
+          "id": "t98q1",
+          "q": "Miksi puhelin ei toiminut?",
+          "qRu": "Почему телефон не работал?",
+          "canonical": "Akku oli tyhjä.",
+          "accepted": ["Akku oli tyhjä.", "Koska akku oli tyhjä.", "Akku oli tyhjä ja näyttö musta."],
+          "wrong": [{ "match": "laturi oli rikki", "ru": "Телефон не работал, потому что батарея была разряжена (akku oli tyhjä)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t98q2",
+          "q": "Mistä kertoja löysi laturin?",
+          "qRu": "Где рассказчик нашёл зарядку?",
+          "canonical": "Laukusta.",
+          "accepted": ["Laukusta.", "Hän löysi laturin laukusta.", "Löysin laturin laukusta."],
+          "wrong": [{ "match": "pöydältä", "ru": "Зарядку нашли в сумке (laukusta)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t98q3",
+          "q": "Kenelle kertoja lähetti viestin?",
+          "qRu": "Кому рассказчик отправил сообщение?",
+          "canonical": "Pomolle.",
+          "accepted": ["Pomolle.", "Hän lähetti viestin pomolle.", "Lähetin viestin pomolle."],
+          "wrong": [{ "match": "äidille", "ru": "Сообщение отправили начальнику (pomolle)." }],
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": "t99",
+      "title": "Elämä verkossa",
+      "titleRu": "Жизнь в сети",
+      "level": 20,
+      "theme": "communication",
+      "type": "text",
+      "lines": [
+        { "fi": "Käytän internetiä joka päivä.", "ru": "Я пользуюсь интернетом каждый день.", "glosses": { "käytän": "я использую", "internetiä": "интернет (партитив)", "joka": "каждый", "päivä": "день" } },
+        { "fi": "Aamulla luen sähköpostit ja vastaan viesteihin.", "ru": "Утром я читаю письма и отвечаю на сообщения.", "glosses": { "aamulla": "утром", "luen": "я читаю", "sähköpostit": "письма", "ja": "и", "vastaan": "я отвечаю", "viesteihin": "на сообщения" } },
+        { "fi": "Illalla katson videoita ja kuuntelen musiikkia netissä.", "ru": "Вечером я смотрю видео и слушаю музыку в интернете.", "glosses": { "illalla": "вечером", "katson": "я смотрю", "videoita": "видео (партитив мн.)", "ja": "и", "kuuntelen": "я слушаю", "musiikkia": "музыку", "netissä": "в сети" } },
+        { "fi": "Joskus verkko on hidas, ja se ärsyttää minua.", "ru": "Иногда сеть медленная, и это меня раздражает.", "glosses": { "joskus": "иногда", "verkko": "сеть", "on": "есть", "hidas": "медленная", "ja": "и", "se": "это", "ärsyttää": "раздражает", "minua": "меня" } }
+      ],
+      "questions": [
+        {
+          "id": "t99q1",
+          "q": "Kuinka usein kertoja käyttää internetiä?",
+          "qRu": "Как часто рассказчик пользуется интернетом?",
+          "canonical": "Joka päivä.",
+          "accepted": ["Joka päivä.", "Hän käyttää internetiä joka päivä.", "Käytän internetiä joka päivä."],
+          "wrong": [{ "match": "kerran viikossa", "ru": "Рассказчик пользуется интернетом каждый день (joka päivä)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t99q2",
+          "q": "Mitä kertoja tekee illalla?",
+          "qRu": "Что рассказчик делает вечером?",
+          "canonical": "Katson videoita.",
+          "accepted": ["Katson videoita.", "Hän katsoo videoita.", "Katson videoita ja kuuntelen musiikkia."],
+          "wrong": [{ "match": "luen sähköpostit", "ru": "Письма он читает утром; вечером смотрит видео (katson videoita)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t99q3",
+          "q": "Mikä ärsyttää kertojaa?",
+          "qRu": "Что раздражает рассказчика?",
+          "canonical": "Hidas verkko.",
+          "accepted": ["Hidas verkko.", "Kun verkko on hidas.", "Hidas yhteys."],
+          "wrong": [{ "match": "tyhjä akku", "ru": "Рассказчика раздражает медленная сеть (hidas verkko)." }],
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": "t100",
+      "title": "Salasana ei toimi",
+      "titleRu": "Пароль не подходит",
+      "level": 20,
+      "theme": "communication",
+      "type": "dialog",
+      "lines": [
+        { "speaker": "Asiakas", "fi": "Hei, en pääse kirjautumaan sisään. Salasana ei toimi.", "ru": "Здравствуйте, я не могу войти. Пароль не подходит.", "glosses": { "hei": "здравствуйте", "en": "я не", "pääse": "могу попасть", "kirjautumaan": "войти (в систему)", "sisään": "внутрь", "salasana": "пароль", "ei": "не", "toimi": "работает" } },
+        { "speaker": "Tuki", "fi": "Mikä on käyttäjätunnuksesi?", "ru": "Какой у вас логин?", "glosses": { "mikä": "какой", "on": "есть", "käyttäjätunnuksesi": "ваш логин" } },
+        { "speaker": "Asiakas", "fi": "Tunnukseni on maria2025.", "ru": "Мой логин — maria2025.", "glosses": { "tunnukseni": "мой логин", "on": "есть" } },
+        { "speaker": "Tuki", "fi": "Lähetän sinulle uuden salasanan sähköpostiin.", "ru": "Я отправлю вам новый пароль на почту.", "glosses": { "lähetän": "я отправлю", "sinulle": "вам", "uuden": "новый", "salasanan": "пароль", "sähköpostiin": "на почту" } },
+        { "speaker": "Asiakas", "fi": "Kiitos! Nyt se toimii.", "ru": "Спасибо! Теперь работает.", "glosses": { "kiitos": "спасибо", "nyt": "теперь", "se": "оно", "toimii": "работает" } }
+      ],
+      "questions": [
+        {
+          "id": "t100q1",
+          "q": "Mikä asiakkaan ongelma on?",
+          "qRu": "В чём проблема клиента?",
+          "canonical": "Salasana ei toimi.",
+          "accepted": ["Salasana ei toimi.", "Hän ei pääse sisään.", "Salasana ei toimi ja hän ei pääse sisään."],
+          "wrong": [{ "match": "akku on tyhjä", "ru": "Проблема в том, что пароль не подходит (salasana ei toimi)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t100q2",
+          "q": "Mikä on asiakkaan käyttäjätunnus?",
+          "qRu": "Какой логин у клиента?",
+          "canonical": "Maria2025.",
+          "accepted": ["Maria2025.", "Se on maria2025.", "Tunnus on maria2025."],
+          "wrong": [{ "match": "tuki2025", "ru": "Логин клиента — maria2025." }],
+          "needs_review": false
+        },
+        {
+          "id": "t100q3",
+          "q": "Miten tuki lähettää uuden salasanan?",
+          "qRu": "Как поддержка отправляет новый пароль?",
+          "canonical": "Sähköpostiin.",
+          "accepted": ["Sähköpostiin.", "Hän lähettää sen sähköpostiin.", "Sähköpostilla."],
+          "wrong": [{ "match": "puhelimeen", "ru": "Новый пароль отправляют на почту (sähköpostiin)." }],
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "id": "t101",
+      "title": "Uusi sovellus",
+      "titleRu": "Новое приложение",
+      "level": 20,
+      "theme": "communication",
+      "type": "dialog",
+      "lines": [
+        { "speaker": "Liisa", "fi": "Oletko ladannut uuden sovelluksen?", "ru": "Ты скачала новое приложение?", "glosses": { "oletko": "ты ли", "ladannut": "скачала", "uuden": "новое", "sovelluksen": "приложение" } },
+        { "speaker": "Anna", "fi": "En vielä. Mistä sen saa?", "ru": "Ещё нет. Откуда его взять?", "glosses": { "en": "я не", "vielä": "ещё", "mistä": "откуда", "sen": "его", "saa": "получают / можно взять" } },
+        { "speaker": "Liisa", "fi": "Lähetän sinulle linkin. Avaa se puhelimessa.", "ru": "Я отправлю тебе ссылку. Открой её на телефоне.", "glosses": { "lähetän": "я отправлю", "sinulle": "тебе", "linkin": "ссылку", "avaa": "открой", "se": "её", "puhelimessa": "на телефоне" } },
+        { "speaker": "Anna", "fi": "Selvä. Asennan sen heti.", "ru": "Ясно. Установлю его сразу.", "glosses": { "selvä": "ясно", "asennan": "я установлю", "sen": "его", "heti": "сразу" } }
+      ],
+      "questions": [
+        {
+          "id": "t101q1",
+          "q": "Onko Anna ladannut sovelluksen?",
+          "qRu": "Скачала ли Анна приложение?",
+          "canonical": "Ei, ei vielä.",
+          "accepted": ["Ei, ei vielä.", "Ei.", "Ei vielä.", "Hän ei ole vielä ladannut sitä."],
+          "wrong": [{ "match": "kyllä", "ru": "Анна ещё не скачала приложение (ei vielä)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t101q2",
+          "q": "Mitä Liisa lähettää Annalle?",
+          "qRu": "Что Лийса отправляет Анне?",
+          "canonical": "Linkin.",
+          "accepted": ["Linkin.", "Hän lähettää linkin.", "Liisa lähettää linkin."],
+          "wrong": [{ "match": "kuvan", "ru": "Лийса отправляет ссылку (linkin)." }],
+          "needs_review": false
+        },
+        {
+          "id": "t101q3",
+          "q": "Milloin Anna asentaa sovelluksen?",
+          "qRu": "Когда Анна установит приложение?",
+          "canonical": "Heti.",
+          "accepted": ["Heti.", "Hän asentaa sen heti.", "Asennan sen heti."],
+          "wrong": [{ "match": "huomenna", "ru": "Анна установит приложение сразу (heti)." }],
+          "needs_review": false
+        }
+      ]
     }
   ]
 }
