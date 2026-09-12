@@ -1,0 +1,67 @@
+# The server inside the image. It does two things the shared Caddy on the origin
+# cannot do for it, and deliberately nothing else.
+#
+# Keep in sync with the {$LANGUAGE_DOMAIN} block in github.com/makaek/infra —
+# that one owns TLS, the public name and compression; this one owns the two
+# rules that depend on knowing what the files in /srv actually are.
+
+:3000 {
+	root * /srv
+
+	# An explicit `route`, not the bare directives this started as, and the
+	# reason is a trap worth writing down: Caddy orders `header` BEFORE
+	# `rewrite`/`try_files`, so a path matcher on a header line sees the
+	# ORIGINAL request path. Written the obvious way — `try_files` plus
+	# `header /index.html …` — every real visit to `/` matched nothing and went
+	# out with no Cache-Control at all, while the rule looked right and
+	# `caddy validate` was happy. Measured, not guessed: curl -D - on `/`.
+	#
+	# Inside a route, directives run in the order written, and `file_server` is
+	# terminal — so each branch below ends where it looks like it ends.
+	route {
+		# 1. The build output, served or 404, and NEVER falling through to the
+		# shell. Vite content-hashes these names, so they are immutable by
+		# construction: a changed file is a changed URL. The fallthrough matters
+		# as much as the caching — a stale index.html asking for an asset that no
+		# longer exists must get a 404 it can recover from, not an HTML page
+		# cached for a year under a .js URL.
+		#
+		# /workbox-*.js is hashed too but sits in the root rather than under
+		# /assets, so it needs naming out loud.
+		@build path /assets/* /workbox-*.js
+		# Two matchers over the same paths, and the second one earns its keep: a
+		# 404 is cacheable when a Cache-Control says so, and `immutable` on one
+		# would have a browser remember "this asset does not exist" for a year —
+		# past the deploy that puts it back. `file` narrows the header to
+		# responses that are actually a file, while the routing below stays on the
+		# broad matcher so a miss still 404s instead of falling through.
+		@buildok {
+			path /assets/* /workbox-*.js
+			file
+		}
+		header @buildok Cache-Control "public, max-age=31536000, immutable"
+		file_server @build
+
+		# 2. Everything else is the app shell, and none of it may be cached.
+		# index.html and sw.js keep the SAME names across every deploy, and they
+		# are how a browser learns the hashes changed; the icons and the manifest
+		# are not hashed either. That matters more here than it would elsewhere:
+		# vite.config.ts registers vite-plugin-pwa with registerType
+		# "autoUpdate", so Workbox precaches the shell and checks sw.js for a new
+		# version — and a cached sw.js cannot notice it is out of date, which
+		# pins the installed PWA to an old build indefinitely.
+		header Cache-Control "no-cache"
+
+		# The SPA fallback, which is what vercel.json's `rewrites` used to do.
+		# Navigation here is React state rather than routes, so the only deep
+		# link that exists is `/?test` — but a stale bookmark, a shared URL or a
+		# typo all ask for a path that is not a file, and without this they get
+		# Caddy's own 404 page instead of the app.
+		try_files {path} /index.html
+		file_server
+	}
+
+	# No `encode` here. The origin's Caddy compresses by Content-Type on the way
+	# out (and the relay forwards the client's Accept-Encoding untouched), so
+	# compressing again on this hop would re-chew bytes for nothing.
+}

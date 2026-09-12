@@ -1,0 +1,28 @@
+# The stack for language.makaek.com. One service, no state, no secrets.
+#
+# Nothing is mounted and there is no .env: every byte this app serves is baked
+# into the image, and everything a learner accumulates — progress, streaks, the
+# SRS boxes — lives in their own browser's localStorage under `finnish-trainer/*`.
+# So this container is disposable in the strongest sense: delete it and rebuild,
+# and nobody loses anything. It is also why backup.sh in the infra repo has no
+# line for this site.
+services:
+  language-app:
+    build: .
+    restart: unless-stopped
+    # No published ports. TLS for language.makaek.com is terminated by the relay
+    # and forwarded to the shared Caddy on the origin, which reaches this
+    # container BY NAME over the `edge` network — see github.com/makaek/infra.
+    #
+    # The service name must stay unique across `edge`: Compose publishes it as a
+    # network alias there, so a generic name would hijack whoever else proxies
+    # to it. `language-app` matches the reverse_proxy line in that repo's
+    # Caddyfile, and the two have to agree.
+    expose:
+      - '3000'
+    networks:
+      - edge
+
+networks:
+  edge:
+    external: true

@@ -1,0 +1,20 @@
+# What must never reach the build context. Two of these cost real time rather
+# than correctness: node_modules is reinstalled from the lockfile inside the
+# image anyway, and the design-handoff archives in the repository root are tens
+# of megabytes of zip that `npm run build` has no use for.
+node_modules
+**/node_modules
+dist
+build
+.vite
+coverage
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+design
+docs
+*.zip
+*.log
+.claude
