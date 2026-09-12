@@ -5,38 +5,48 @@ builder that grades Russian->Finnish translations with feedback in Russian.
 
 **v1 runs at $0:** static front-end, grading by local lookup — no API key, no GPU. The
 hard linguistic work is done at build time by a Claude Code subagent, not at runtime.
-Progress persists to **Supabase** when configured, and falls back to the browser's
-`localStorage` otherwise, so the app works offline and with zero credentials in dev.
+Progress lives in the browser's `localStorage`, namespaced per target language — there is
+no account and no server on that path, so the app works offline and needs no credentials
+anywhere. The trade is that progress is scoped to one browser on one device: clearing site
+data loses it.
 
-## Deploy (Vercel + Supabase)
-The build output is a static SPA (`npm run build` -> `dist/`), so any static host works;
-these steps target the user's existing Vercel + Supabase accounts.
+## Deploy (language.makaek.com)
+`npm run build` produces a static SPA in `dist/`, so any static host works. This repo is
+deployed as a container on the home server, beside the other sites, and the whole mechanism
+lives in [makaek/infra](https://github.com/makaek/infra):
 
-1. **Supabase** — create/choose a project, then:
-   - Run every file in `supabase/migrations/` in order (Supabase SQL editor or
-     `supabase db push`): `0001` creates the `progress` table (RLS), `0002`/`0004` widen the
-     per-lesson-type `kind` values (incl. the two voice tracks), `0003` adds the
-     `user_state` table (streak/daily goal), `0005` rebuilds it for the harder streak rule.
-   - Enable **Anonymous sign-ins**: Authentication -> Providers -> Anonymous. This gives
-     every visitor a stable `user_id` with no login screen.
-   - Copy the project URL and the **anon/publishable** key (Settings -> API). The anon key
-     is public by design; RLS keeps each user to their own rows.
-2. **Local dev** — copy `.env.example` to `.env.local` and fill in `VITE_SUPABASE_URL` /
-   `VITE_SUPABASE_ANON_KEY` (or leave them blank to use the localStorage fallback).
-3. **Vercel** — import the repo (framework auto-detected as Vite; `vercel.json` is checked
-   in), set the two `VITE_SUPABASE_*` env vars, deploy, then attach the custom domain under
-   Project -> Settings -> Domains and point the DNS as Vercel instructs.
+- `Dockerfile` — two stages. `node:24-alpine` runs `npm ci && npm run build`, then
+  `caddy:2-alpine` serves `dist/` and nothing else. **The runtime image contains no Node.**
+- `deploy/Caddyfile` — the server inside the image: the SPA fallback (what `vercel.json`'s
+  `rewrites` used to do) and the cache lifetimes. `/assets/*` is content-hashed and therefore
+  immutable for a year; `index.html` and `sw.js` keep their names across deploys and are
+  served `no-cache`, because a cached service worker cannot notice it is out of date and
+  would pin the installed PWA to an old build.
+- `docker-compose.yml` — one service, `language-app`, joined to the shared external `edge`
+  network with no published ports. TLS for `language.makaek.com` is terminated by the relay
+  and forwarded to the shared Caddy on the origin, which reaches this container by name.
 
-**Smoke test:** open the deployed URL in a fresh browser profile (a `sb-*` auth entry
-appears in localStorage = anonymous session created), answer a few items in a later slice,
-and confirm rows land in the Supabase `progress` table.
+There is no `.env`, no volume and no database: see the note about `localStorage` above, which
+is also why the infra repo's `backup.sh` has no line for this site. Deploys are push-to-main —
+a cron on the origin notices within a minute and runs `docker compose up -d --build`.
+
+**Smoke test after a deploy:** open the site, answer a few items, reload — progress survives.
+Then check the two things the Caddyfile exists for: a deep link (`/?test`) must render the app
+rather than a 404, and `curl -I` on `/sw.js` must say `no-cache`.
+
+**Build locally the way the server does:**
+
+```sh
+docker compose build
+docker run --rm -p 3000:3000 finnish-learning-language-app
+```
 
 ### Install on your phone (PWA)
 The app is a Progressive Web App (via `vite-plugin-pwa`): once deployed over HTTPS, open
 the site in the phone browser and use **Add to Home Screen**. It then launches full-screen
 like a native app, and a service worker precaches the shell so it opens and runs **offline**
-(answers sync to Supabase when back online, and fall back to local storage meanwhile). The
-service worker auto-updates on the next visit after a deploy.
+(progress is local, so there is nothing to sync and nothing to wait for). The service worker
+auto-updates on the next visit after a deploy.
 
 ## Start here
 1. Read `PROJECT_GUIDE.md` — the full Product -> Design -> Implementation -> Testing

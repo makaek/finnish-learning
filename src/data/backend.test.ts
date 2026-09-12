@@ -1,22 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  loadProgress,
-  loadState,
-  onSyncError,
-  pendingWrites,
-  progressToRow,
-  reportSyncError,
-  rowToProgress,
-  saveProgress,
-  saveState,
-  type SyncError,
-} from "./backend";
+import { beforeEach, describe, expect, it } from "vitest";
+import { loadProgress, loadState, saveProgress, saveState } from "./backend";
 import { emptyProgress, type ItemProgress } from "../core/progress";
 import { emptyState, type UserState } from "../core/daily";
 
-// With no VITE_SUPABASE_* env vars set (the test environment), the store falls back to
-// localStorage. These tests exercise that path end to end.
-describe("backend (localStorage fallback)", () => {
+// localStorage is the only store there is — see the module header. These tests exercise it
+// end to end, including the two ways it can hand back something that is not progress: a
+// payload from an older shape of this app, and one from something else entirely.
+describe("backend (localStorage)", () => {
   beforeEach(() => {
     localStorage.clear();
   });
@@ -57,123 +47,20 @@ describe("backend (localStorage fallback)", () => {
   });
 
   it("ignores corrupt or foreign localStorage payloads", async () => {
-    localStorage.setItem("finnish-trainer/progress", JSON.stringify([{ nope: true }, 42, null]));
+    localStorage.setItem("finnish-trainer/fi/progress", JSON.stringify([{ nope: true }, 42, null]));
     expect((await loadProgress()).size).toBe(0);
   });
-});
 
-describe("row mapping (Supabase schema contract)", () => {
-  it("round-trips an item through row form", () => {
-    const item: ItemProgress = {
-      kind: "sentences",
-      itemId: "s3",
-      box: 4,
-      correctStreak: 4,
-      totalCorrect: 9,
-      totalSeen: 11,
-      lastSeen: Date.UTC(2026, 0, 15, 12, 0, 0),
-    };
-    const row = progressToRow("user-123", item);
-    expect(row.user_id).toBe("user-123");
-    expect(row.item_id).toBe("s3");
-    expect(row.last_seen).toBe("2026-01-15T12:00:00.000Z");
-    expect(rowToProgress(row)).toEqual(item);
-  });
-
-  it("maps a never-seen item's lastSeen to null and back to 0", () => {
-    const fresh = emptyProgress("recognition", "v7");
-    const row = progressToRow("u", fresh);
-    expect(row.last_seen).toBeNull();
-    expect(rowToProgress(row).lastSeen).toBe(0);
+  it("drops only the unrecognisable records, keeping the valid ones beside them", async () => {
+    const good = { ...emptyProgress("reading", "t1"), lastSeen: 7 };
+    localStorage.setItem("finnish-trainer/fi/progress", JSON.stringify([{ nope: true }, good]));
+    const loaded = await loadProgress();
+    expect(loaded.size).toBe(1);
+    expect(loaded.get("reading:t1")).toEqual(good);
   });
 });
 
-describe("sync-error reporting", () => {
-  beforeEach(() => localStorage.clear());
-
-  it("surfaces a PostgREST rejection with its full detail", () => {
-    const seen: (SyncError | null)[] = [];
-    const off = onSyncError((e) => seen.push(e));
-    reportSyncError("saveProgress", {
-      code: "42P10",
-      message: "there is no unique or exclusion constraint matching the ON CONFLICT specification",
-      details: "some details",
-      hint: "some hint",
-    });
-    off();
-    expect(seen).toEqual([
-      {
-        op: "saveProgress",
-        kind: "rejected",
-        code: "42P10",
-        message:
-          "there is no unique or exclusion constraint matching the ON CONFLICT specification",
-        details: "some details",
-        hint: "some hint",
-        pending: 0,
-      },
-    ]);
-  });
-
-  it("surfaces an offline network throw as kind 'network' (no code)", () => {
-    const seen: (SyncError | null)[] = [];
-    const off = onSyncError((e) => seen.push(e));
-    reportSyncError("loadProgress", new TypeError("Failed to fetch"));
-    off();
-    expect(seen).toEqual([
-      {
-        op: "loadProgress",
-        kind: "network",
-        code: undefined,
-        message: "Failed to fetch",
-        details: undefined,
-        hint: undefined,
-        pending: 0,
-      },
-    ]);
-  });
-
-  it("reports the queued-write count alongside the error", () => {
-    localStorage.setItem(
-      "finnish-trainer/fi/outbox",
-      JSON.stringify([
-        { ...emptyProgress("reading", "t1"), lastSeen: 5 },
-        { ...emptyProgress("recite", "t1"), lastSeen: 5 },
-      ]),
-    );
-    expect(pendingWrites()).toBe(2);
-    const seen: (SyncError | null)[] = [];
-    const off = onSyncError((e) => seen.push(e));
-    reportSyncError("saveProgress", new TypeError("Failed to fetch"));
-    off();
-    expect(seen[0]?.pending).toBe(2);
-  });
-
-  it("falls back to a stringified message for a non-error throw", () => {
-    const seen: (SyncError | null)[] = [];
-    const off = onSyncError((e) => seen.push(e));
-    reportSyncError("saveState", null);
-    off();
-    expect(seen[0]).toMatchObject({ op: "saveState", kind: "network", message: "null" });
-  });
-
-  it("treats an empty-string code as no code (kind 'network')", () => {
-    const seen: (SyncError | null)[] = [];
-    const off = onSyncError((e) => seen.push(e));
-    reportSyncError("loadState", { code: "", message: "weird" });
-    off();
-    expect(seen[0]).toMatchObject({ kind: "network", code: undefined, message: "weird" });
-  });
-
-  it("stops notifying after unsubscribe", () => {
-    const listener = vi.fn();
-    onSyncError(listener)(); // subscribe then immediately unsubscribe
-    reportSyncError("saveProgress", { code: "42501", message: "RLS denied" });
-    expect(listener).not.toHaveBeenCalled();
-  });
-});
-
-describe("daily state (localStorage fallback)", () => {
+describe("daily state (localStorage)", () => {
   beforeEach(() => localStorage.clear());
 
   it("loads an empty state for a fresh visitor", async () => {
@@ -196,7 +83,7 @@ describe("daily state (localStorage fallback)", () => {
   });
 
   it("ignores a corrupt stored state", async () => {
-    localStorage.setItem("finnish-trainer/state", JSON.stringify({ nope: true }));
+    localStorage.setItem("finnish-trainer/fi/state", JSON.stringify({ nope: true }));
     expect(await loadState()).toEqual(emptyState());
   });
 });

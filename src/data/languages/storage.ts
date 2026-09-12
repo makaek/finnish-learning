@@ -4,8 +4,7 @@
  * Progress, daily-loop state, the hidden set, and the read-texts set are stored SEPARATELY per
  * target language, so switching between Finnish and English keeps two independent learners. The
  * active language is a process-wide value (set by App on load / on switch); persistence modules
- * derive their storage keys from it via {@link nsKey}. The Supabase path uses {@link storageLang}
- * as the `language` column value.
+ * derive their storage keys from it via {@link nsKey}.
  *
  * A one-time migration ({@link migrateBareToFi}) moves any pre-multilang bare keys
  * (`finnish-trainer/progress` …) into the `fi` namespace so existing learners keep their data.
@@ -25,7 +24,7 @@ export function setStorageLang(lang: LangId): void {
   active = lang;
 }
 
-/** The active storage language (used as the Supabase `language` column value). */
+/** The active storage language. */
 export function storageLang(): LangId {
   return active;
 }

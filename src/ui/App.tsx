@@ -50,14 +50,7 @@ import {
   GRAMMAR_MASTERED_BOX,
 } from "../core/grammar";
 import { cefrOfLevel } from "../core/curriculum";
-import {
-  loadProgress,
-  loadState,
-  onSyncError,
-  saveProgress,
-  saveState,
-  type SyncError,
-} from "../data/backend";
+import { loadProgress, loadState, saveProgress, saveState } from "../data/backend";
 import { hiddenKey, loadHidden, saveHidden, type Group } from "./hidden";
 import { useOnline } from "./useOnline";
 import { useLocalTtsVoice } from "./useSpeechSynthesis";
@@ -150,13 +143,6 @@ export default function App() {
   const progressRef = useRef<ProgressMap>(new Map());
   const [progressView, setProgressView] = useState<ProgressMap>(new Map());
   const [ready, setReady] = useState(false);
-  // Last persistence failure (server rejection OR network/offline), surfaced as a banner so a
-  // silent fall-back to localStorage can't hide a "progress isn't saving" bug again. Failed writes
-  // are queued by the backend and retried; when the queue drains, the listener gets null and the
-  // banner clears itself.
-  const [syncError, setSyncError] = useState<SyncError | null>(null);
-  // Transient "✓ Скопировано" feedback for the banner's copy button.
-  const [syncCopied, setSyncCopied] = useState(false);
   // Guards against double-recording the same card (e.g. a fast double-tap before re-render).
   const lastRecordedRef = useRef<string | null>(null);
   // Daily-loop state (streak + today's count), same ref+view pattern as progress.
@@ -196,11 +182,6 @@ export default function App() {
     // them would re-fetch the whole store on every hide toggle (and could clobber in-session work).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
-
-  // Surface server-side persistence rejections (subscribed once for the app's lifetime). The
-  // backend keeps working via its localStorage fallback, but a rejection means progress isn't
-  // reaching the server — the user should know rather than silently lose cross-device sync.
-  useEffect(() => onSyncError(setSyncError), []);
 
   /**
    * Switch the target language: persist the choice, point storage at the new namespace, reload the
@@ -828,71 +809,6 @@ export default function App() {
     setRulesOpen(false);
   }
 
-  // A persistent, dismissible diagnostic when a backend request failed (so progress is only landing
-  // in this device's localStorage until the queued retry succeeds). Shown on every screen — the
-  // failure fires during a session but the user feels it as "my level won't advance" on the home
-  // screen. Shows the FULL error detail (op · code · message · details · hint) plus a copy button,
-  // because on an installed PWA there is no devtools console — the banner IS the diagnostic. It
-  // clears itself when a later sync drains the queue (the backend notifies listeners with null).
-  const syncErrorText =
-    syncError &&
-    [
-      `${syncError.op}${syncError.code ? ` · ${syncError.code}` : ""} · ${syncError.message}`,
-      syncError.details ? `details: ${syncError.details}` : "",
-      syncError.hint ? `hint: ${syncError.hint}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-  const copySyncError = async () => {
-    if (!syncErrorText) return;
-    try {
-      await navigator.clipboard.writeText(syncErrorText);
-    } catch {
-      // Clipboard API needs a secure context — fall back to the legacy path (http LAN testing).
-      const ta = document.createElement("textarea");
-      ta.value = syncErrorText;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } finally {
-        ta.remove();
-      }
-    }
-    setSyncCopied(true);
-    window.setTimeout(() => setSyncCopied(false), 2000);
-  };
-  const syncBanner = syncError && (
-    <div className="syncbanner" role="alert">
-      <div className="syncbanner__body">
-        <strong className="syncbanner__title">
-          {syncError.kind === "rejected"
-            ? "Сервер отклонил сохранение — прогресс только на этом устройстве"
-            : "Не удалось связаться с сервером — прогресс только на этом устройстве"}
-        </strong>
-        <code className="syncbanner__detail">{syncErrorText}</code>
-        {syncError.pending > 0 && (
-          <span className="syncbanner__pending">
-            В очереди: {syncError.pending} — отправим, когда сервер станет доступен.
-          </span>
-        )}
-        <button type="button" className="syncbanner__copy" onClick={() => void copySyncError()}>
-          {syncCopied ? "✓ Скопировано" : "Копировать ошибку"}
-        </button>
-      </div>
-      <button
-        type="button"
-        className="syncbanner__close"
-        onClick={() => setSyncError(null)}
-        aria-label="Скрыть предупреждение"
-      >
-        ×
-      </button>
-    </div>
-  );
-
   if (mode === null) {
     // The home shell: one of the home screens, with the persistent bottom tab bar that navigates
     // between them. (The standalone «Прогресс» screen was removed — per-item progress now lives on
@@ -1031,7 +947,6 @@ export default function App() {
     }
     return (
       <div className="home">
-        {syncBanner}
         {screen}
         <BottomNav
           active={homeScreen}
@@ -1138,7 +1053,6 @@ export default function App() {
 
   return (
     <main className={showingCard ? "app app--scroll" : "app"}>
-      {syncBanner}
       {/* Exit shown only while a card is on screen; the empty (total===0) and summary
           screens carry their own "В меню" button. */}
       {!finished && total > 0 && (
