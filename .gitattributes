@@ -1,0 +1,3 @@
+# The Dockerfile and deploy/Caddyfile are read on a Linux host; keep LF so a
+# Windows checkout cannot hand either of them CRLF.
+* text=auto eol=lf
