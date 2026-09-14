@@ -218,6 +218,7 @@ body {
   position: absolute;
   top: 2.5rem;
   right: 0;
+  max-width: calc(100vw - 32px);
   padding: 0.5rem;
   background: var(--card);
   border: 1px solid var(--border);
@@ -565,13 +566,20 @@ body {
 .home-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
+  min-width: 0;
 }
+/* Spacers carry the spacing (no flex gap) so narrow phones don't pay for 4 gaps. */
 .home-head__spacer {
   flex: 1 1 auto;
+  min-width: 8px;
 }
 .home-wordmark {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 1.375rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -638,6 +646,22 @@ body {
 .scdot--done {
   color: #fff;
   background: var(--rd-green);
+}
+@media (max-width: 420px) {
+  .home-wordmark {
+    font-size: 1.2rem;
+  }
+  .streakchip__num {
+    padding: 0 6px 0 5px;
+  }
+  .streakchip__week {
+    gap: 3px;
+    padding: 0 6px;
+  }
+  .scdot {
+    width: 9px;
+    height: 9px;
+  }
 }
 .scdot--today {
   background: transparent;
