@@ -1,0 +1,47 @@
+# Does this branch still install, type-check, test and build? Merging into main
+# deploys to production within a minute (makaek/infra), so this has to be known
+# before the merge, above all for the pull requests Dependabot opens by itself.
+name: pr-checks
+
+on:
+  pull_request:
+
+# A newer push to the same pull request makes the older run pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only is all that a pull request from Dependabot gets, and no secrets at all.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # npm ci runs the install scripts of packages nobody has looked at yet,
+          # so the token does not stay on disk for them.
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:run
+      - run: npm run build
+
+  # The same Dockerfile the origin builds. Nothing is pushed anywhere.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # npm ci runs the install scripts of packages nobody has looked at yet,
+          # so the token does not stay on disk for them.
+          persist-credentials: false
+      - run: docker build .
