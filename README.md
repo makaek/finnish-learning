@@ -15,8 +15,8 @@ data loses it.
 deployed as a container on the home server, beside the other sites, and the whole mechanism
 lives in [makaek/infra](https://github.com/makaek/infra):
 
-- `Dockerfile` — two stages. `node:24-alpine` runs `npm ci && npm run build`, then
-  `caddy:2-alpine` serves `dist/` and nothing else. **The runtime image contains no Node.**
+- `Dockerfile` — two stages. Node 24 (exact version pinned) runs `npm ci && npm run build`, then
+  Caddy 2 (pinned too) serves `dist/` and nothing else. **The runtime image contains no Node.**
 - `deploy/Caddyfile` — the server inside the image: the SPA fallback (what `vercel.json`'s
   `rewrites` used to do) and the cache lifetimes. `/assets/*` is content-hashed and therefore
   immutable for a year; `index.html` and `sw.js` keep their names across deploys and are
