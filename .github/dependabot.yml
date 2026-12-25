@@ -1,0 +1,40 @@
+# One pull request a month with everything that can move without breaking: npm
+# packages, the Node and the Caddy image.
+# Merging it IS the deploy: the origin picks main up within a minute
+# (makaek/infra, docs/UPDATES.md has the monthly round).
+#
+# Security fixes do not wait for the 1st and are not in that pull request. They
+# come on their own as soon as an advisory has a fix, once «Dependabot security
+# updates» is on in Settings → Advanced Security. `ignore` below does not hold
+# them back: rules by update-types apply to version updates only.
+version: 2
+
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: monthly
+      time: '07:00'
+      timezone: Europe/Helsinki
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: monthly
+    ignore:
+      # A major version is a change to the code, not an update. One of them would
+      # hold the whole monthly pull request back. `npm outdated` lists them.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  # The FROM lines. The compose file needs no entry: the only images it names are
+  # the ones built here.
+  - package-ecosystem: docker
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: monthly
+    ignore:
+      # The next Node or Caddy major is a decision, not an update. Node 24 is
+      # supported until April 2028.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

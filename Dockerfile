@@ -11,8 +11,13 @@
 # `docker compose up -d --build` in every checkout, and a repository with no
 # compose file has no deploy at all. See github.com/makaek/infra.
 
+# An exact version in every FROM, moved by Dependabot (.github/dependabot.yml). A
+# floating `24-alpine` or `2-alpine` changes only when something else happens to
+# trigger a build, and then without a trace; this way a new Node or Caddy is a
+# commit, and the commit is what deploys it.
+
 # --- build ---
-FROM node:24-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 
 # Manifests first so a source-only change reuses the install layer.
@@ -27,7 +32,7 @@ COPY . .
 RUN npm run build
 
 # --- runtime ---
-FROM caddy:2-alpine
+FROM caddy:2.11.9-alpine
 
 # Copied into the image rather than bind-mounted, which is what keeps the
 # Caddyfile inode trap (infra's docs/DEPLOY.md § The Caddyfile inode trap) away
